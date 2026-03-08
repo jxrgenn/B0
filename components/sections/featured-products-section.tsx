@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { FadeImage } from "@/components/fade-image";
+import { HERO_IMAGE_URLS } from "@/lib/hero-images";
+import { Link } from "@/i18n/navigation";
 
 async function getPopularTours() {
   try {
@@ -57,11 +59,11 @@ export async function FeaturedProductsSection() {
           const lowestPrice = tour.pricingTiers[0]?.pricePerPerson || 0;
 
           return (
-            <div key={tour.id} className="group">
+            <Link key={tour.id} href={`/tours/${tour.slug}`} className="group block">
               {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <FadeImage
-                  src={tour.heroImage}
+                  src={HERO_IMAGE_URLS[0]}
                   alt={tour.heroImageAlt || tour.name}
                   fill
                   className="object-cover group-hover:scale-105"
@@ -80,7 +82,7 @@ export async function FeaturedProductsSection() {
                   From €{lowestPrice} per person
                 </p>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

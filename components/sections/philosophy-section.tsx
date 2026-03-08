@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { HERO_IMAGE_URLS } from "@/lib/hero-images";
 
 export function PhilosophySection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -83,8 +84,8 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/product-backpack.png"
-                  alt="V1 Expedition Backpack in alpine setting"
+                  src={HERO_IMAGE_URLS[0]}
+                  alt="Local expertise - Balkan adventure"
                   fill
                   className="object-cover"
                 />
@@ -106,8 +107,8 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/02cdc426-dff4-4dff-b131-1b134c3699b5.png"
-                  alt="V1 Thermal mug in forest setting"
+                  src={HERO_IMAGE_URLS[1]}
+                  alt="Premium experience - Balkan journey"
                   fill
                   className="object-cover"
                 />

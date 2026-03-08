@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { HERO_IMAGE_URLS } from "@/lib/hero-images";
 
 export function TestimonialsSection() {
   return (
@@ -16,7 +17,7 @@ export function TestimonialsSection() {
       {/* About Image */}
       <div className="relative aspect-[16/9] w-full">
         <Image
-          src="/images/3d4046a0-b072-4b07-941f-9141ee3ed4a7.png"
+          src={HERO_IMAGE_URLS[0]}
           alt="Mountain peaks at sunrise"
           fill
           className="object-cover"

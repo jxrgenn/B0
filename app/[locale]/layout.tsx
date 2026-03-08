@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { locales } from '@/i18n/config';
 
 export function generateStaticParams() {
@@ -8,17 +8,19 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
   children,
-  params
+  params,
 }: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  // Await params in Next.js 15+
-  await params;
+  // Await params in Next.js 15+ (must not access params synchronously, e.g. in console.log)
+  const { locale } = await params;
 
-  // Providing all messages to the client side is the easiest way to get started
-  // Locale validation is handled by i18n/request.ts
-  const messages = await getMessages();
+  // Enable static rendering
+  setRequestLocale(locale);
+
+  // Providing all messages to the client side; locale validation is in i18n/request.ts
+  const messages = await getMessages({ locale });
 
   return (
     <NextIntlClientProvider messages={messages}>

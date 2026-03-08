@@ -2,35 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { HERO_IMAGES, HERO_IMAGE_URLS } from "@/lib/hero-images";
 
-const word = "THE BALKANS";
-
-const sideImages = [
-  {
-    src: "https://images.unsplash.com/photo-1517824806704-9040b037703b?q=80&w=1000",
-    alt: "Mountain hiking adventure",
-    position: "left",
-    span: 1,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000",
-    alt: "Camping under stars",
-    position: "left",
-    span: 1,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1533873984035-25970ab07461?q=80&w=1000",
-    alt: "Forest exploration",
-    position: "right",
-    span: 1,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?q=80&w=1000",
-    alt: "Lake camping view",
-    position: "right",
-    span: 1,
-  },
-];
+const sideImages = HERO_IMAGES;
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -126,7 +101,7 @@ export function HeroSection() {
               }}
             >
               <Image
-                src="/images/hero-main.png"
+                src={HERO_IMAGE_URLS[0]}
                 alt="Mountain landscape with camping tent at sunset"
                 fill
                 className="object-cover"
@@ -134,26 +109,31 @@ export function HeroSection() {
               />
               
               {/* Overlay Text - Fades out first */}
-              <div 
+              <motion.div
                 className="absolute inset-0 flex items-end overflow-hidden"
                 style={{ opacity: textOpacity }}
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  visible: { transition: { staggerChildren: 0.08 } },
+                  hidden: {},
+                }}
               >
-                <h1 className="w-full text-[22vw] font-medium leading-[0.8] tracking-tighter text-white">
-                  {word.split("").map((letter, index) => (
-                    <span
-                      key={index}
-                      className="inline-block animate-[slideUp_0.8s_ease-out_forwards] opacity-0"
-                      style={{
-                        animationDelay: `${index * 0.06}s`,
-                        transition: 'all 1.5s',
-                        transitionTimingFunction: 'cubic-bezier(0.86, 0, 0.07, 1)',
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  ))}
-                </h1>
-              </div>
+                <motion.h1
+                  className="w-full font-medium leading-tight tracking-tight text-white text-[min(18vw,11rem)] md:text-[min(16vw,13rem)] lg:text-[min(14vw,15rem)]"
+                  variants={{
+                    hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      filter: "blur(0px)",
+                      transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] },
+                    },
+                  }}
+                >
+                  The Balkans
+                </motion.h1>
+              </motion.div>
             </div>
 
             {/* Right Column */}
@@ -193,13 +173,19 @@ export function HeroSection() {
       <div className="h-[200vh]" />
 
       {/* Tagline Section */}
-      <div className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44">
+      <motion.div
+        className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <p className="mx-auto max-w-2xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
           Authentic, immersive
           <br />
           and unforgettable.
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

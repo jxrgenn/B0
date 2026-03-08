@@ -9,6 +9,8 @@ import { TestimonialsSection } from "@/components/sections/testimonials-section"
 import { FooterSection } from "@/components/sections/footer-section";
 
 export default function Home() {
+  console.log('[HomePage] 🟣 Home page rendering');
+
   return (
     <main className="min-h-screen bg-background">
       <Header />

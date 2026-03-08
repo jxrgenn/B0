@@ -2,6 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { HERO_IMAGE_URLS } from "@/lib/hero-images";
+
+const GALLERY_ALTS = [
+  "Balkan adventure",
+  "Mountain view",
+  "Forest exploration",
+  "Lake camping",
+  "Balkan journey",
+  "Mountain hiking",
+  "Scenic Balkans",
+  "Alpine view",
+];
 
 export function GallerySection() {
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -11,16 +23,10 @@ export function GallerySection() {
   const rafRef = useRef<number | null>(null);
   const lastScrollRef = useRef(0);
 
-  const images = [
-    { src: "/images/bottle-bike.png", alt: "Thermal bottle on bike" },
-    { src: "/images/bottle-lake.png", alt: "Thermal bottle by lake" },
-    { src: "/images/bottle-water.png", alt: "Thermal bottle in water" },
-    { src: "/images/bottle-stream.png", alt: "Thermal bottle by stream" },
-    { src: "/images/bottle-fire.png", alt: "Thermal bottle by fire" },
-    { src: "/images/bottle-snow.png", alt: "Thermal bottle in snow" },
-    { src: "/images/bottle-mountain.png", alt: "Thermal bottle on mountain" },
-    { src: "/images/bottle-canyon.png", alt: "Thermal bottle at canyon" },
-  ];
+  const images = GALLERY_ALTS.map((alt, i) => ({
+    src: HERO_IMAGE_URLS[i % HERO_IMAGE_URLS.length],
+    alt: alt,
+  }));
 
   // Calculate section height based on content width
   useEffect(() => {
