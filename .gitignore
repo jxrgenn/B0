@@ -18,3 +18,5 @@ node_modules/
 # OS files
 *.swp
 *~
+
+/lib/generated/prisma

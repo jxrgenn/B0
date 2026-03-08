@@ -1,0 +1,262 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// TOURS & ITINERARIES
+// ============================================
+
+model Tour {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String?
+  description String   @db.Text
+
+  // Duration
+  days        Int
+  nights      Int
+
+  // Geographic info
+  countries   String[]
+  mainRegion  String
+
+  // Categories
+  categories  String[]
+  tags        String[]
+
+  // Accommodation
+  accommodationType String
+  accommodationDesc String? @db.Text
+
+  // Difficulty
+  difficultyLevel String @default("moderate")
+
+  // Display
+  featured    Boolean @default(false)
+  active      Boolean @default(true)
+  sortOrder   Int     @default(0)
+
+  // Images
+  heroImage   String
+  heroImageAlt String?
+
+  // SEO
+  metaTitle       String?
+  metaDescription String? @db.Text
+
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  itineraryDays  ItineraryDay[]
+  inclusions     TourInclusion[]
+  pricingTiers   PricingTier[]
+  images         TourImage[]
+  bookings       Booking[]
+  highlights     TourHighlight[]
+
+  @@index([slug])
+  @@index([featured, active])
+}
+
+model ItineraryDay {
+  id          String @id @default(cuid())
+  tourId      String
+  tour        Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  dayNumber   Int
+  title       String
+  description String @db.Text
+
+  locations   String[]
+
+  breakfast   Boolean @default(true)
+  lunch       String?
+  dinner      String?
+
+  overnight   String
+
+  activities  Json?
+
+  sortOrder   Int @default(0)
+
+  @@unique([tourId, dayNumber])
+  @@index([tourId])
+}
+
+model TourInclusion {
+  id       String @id @default(cuid())
+  tourId   String
+  tour     Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  type     String
+  category String
+  item     String
+
+  sortOrder Int @default(0)
+
+  @@index([tourId, type])
+}
+
+model TourHighlight {
+  id        String @id @default(cuid())
+  tourId    String
+  tour      Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  highlight String
+  icon      String?
+
+  sortOrder Int @default(0)
+
+  @@index([tourId])
+}
+
+model PricingTier {
+  id            String  @id @default(cuid())
+  tourId        String
+  tour          Tour    @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  groupSize     Int
+  pricePerPerson Float
+  currency      String @default("EUR")
+
+  active        Boolean @default(true)
+
+  @@unique([tourId, groupSize])
+  @@index([tourId])
+}
+
+model TourImage {
+  id       String @id @default(cuid())
+  tourId   String
+  tour     Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  url      String
+  alt      String?
+  caption  String?
+
+  type     String @default("gallery")
+
+  sortOrder Int @default(0)
+  featured Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([tourId, type])
+}
+
+// ============================================
+// BOOKINGS
+// ============================================
+
+model Booking {
+  id               String   @id @default(cuid())
+  bookingReference String   @unique
+
+  tourId           String
+  tour             Tour     @relation(fields: [tourId], references: [id])
+
+  requestedDate    DateTime
+  numberOfPeople   Int
+
+  pricePerPerson   Float
+  totalPrice       Float
+  currency         String @default("EUR")
+
+  firstName        String
+  lastName         String
+  email            String
+  phone            String
+  country          String
+
+  specialRequests       String? @db.Text
+  dietaryRestrictions   String? @db.Text
+
+  status           BookingStatus @default(PENDING)
+  statusNotes      String? @db.Text
+
+  adminNotes       String? @db.Text
+  assignedGuide    String?
+
+  agreedToTerms           Boolean
+  agreedToCancellation    Boolean
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  confirmedAt      DateTime?
+  cancelledAt      DateTime?
+
+  @@index([bookingReference])
+  @@index([email])
+  @@index([status])
+  @@index([tourId])
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+// ============================================
+// ADMIN
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String
+
+  role          UserRole  @default(ADMIN)
+  active        Boolean   @default(true)
+
+  sessions      Session[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+
+  @@index([email])
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  token        String   @unique
+  expiresAt    DateTime
+
+  createdAt    DateTime @default(now())
+
+  @@index([token])
+  @@index([userId])
+}
+
+model SiteSettings {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+  type  String @default("string")
+
+  description String?
+
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+
+  @@index([key])
+}
