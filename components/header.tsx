@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,8 +59,9 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* CTA */}
-        <div className="hidden items-center gap-6 md:flex">
+        {/* CTA & Language Switcher */}
+        <div className="hidden items-center gap-2 md:flex">
+          <LanguageSwitcher />
           <Link
             href="#reserve"
             className={`px-4 py-2 text-sm font-medium transition-all rounded-full ${isScrolled ? "bg-foreground text-background hover:opacity-80" : "bg-white text-foreground hover:bg-white/90"}`}
@@ -111,6 +113,12 @@ export function Header() {
             >
               About
             </Link>
+
+            {/* Language Switcher - Mobile */}
+            <div className="pt-2 border-t border-border">
+              <LanguageSwitcher />
+            </div>
+
             <Link
               href="#reserve"
               className="mt-4 bg-foreground px-5 py-3 text-center text-sm font-medium text-background rounded-full"

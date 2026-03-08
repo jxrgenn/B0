@@ -2,27 +2,42 @@ import { prisma } from "@/lib/prisma";
 import { FadeImage } from "@/components/fade-image";
 
 async function getPopularTours() {
-  const tours = await prisma.tour.findMany({
-    where: {
-      active: true,
-      featured: true,
-    },
-    include: {
-      pricingTiers: {
-        where: { active: true },
-        orderBy: { groupSize: 'asc' },
-        take: 1, // Get lowest price (smallest group)
+  try {
+    console.log('[FeaturedProductsSection] Fetching popular tours from database...');
+    const tours = await prisma.tour.findMany({
+      where: {
+        active: true,
+        featured: true,
       },
-    },
-    orderBy: { sortOrder: 'asc' },
-    take: 6,
-  });
+      include: {
+        pricingTiers: {
+          where: { active: true },
+          orderBy: { groupSize: 'asc' },
+          take: 1, // Get lowest price (smallest group)
+        },
+      },
+      orderBy: { sortOrder: 'asc' },
+      take: 6,
+    });
 
-  return tours;
+    console.log(`[FeaturedProductsSection] ✅ Found ${tours.length} tours`);
+    tours.forEach(tour => {
+      console.log(`  - ${tour.name} (${tour.days} days, from €${tour.pricingTiers[0]?.pricePerPerson || 'N/A'})`);
+    });
+
+    return tours;
+  } catch (error) {
+    console.error('[FeaturedProductsSection] ❌ Error fetching tours:', error);
+    return [];
+  }
 }
 
 export async function FeaturedProductsSection() {
   const tours = await getPopularTours();
+
+  if (tours.length === 0) {
+    console.warn('[FeaturedProductsSection] ⚠️ No tours found to display');
+  }
 
   return (
     <section id="tours" className="bg-background">

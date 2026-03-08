@@ -43,7 +43,7 @@ async function main() {
       featured: true,
       active: true,
       sortOrder: 1,
-      heroImage: '/images/placeholder-albania-highlights.jpg',
+      heroImage: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=2000',
       heroImageAlt: 'Kruja castle overlooking mountains',
       metaTitle: 'Albania Highlights Tour - 4 Days | BestBalkanTours',
       metaDescription: 'Discover Albania in 4 days: Tirana, Kruja, Durres. UNESCO sites, traditional cuisine, expert guides. Starting from €750 per person.',
@@ -148,10 +148,10 @@ async function main() {
 
       images: {
         create: [
-          { url: '/images/placeholder-1.jpg', alt: 'Kruja castle', type: 'gallery', sortOrder: 1, featured: true },
-          { url: '/images/placeholder-2.jpg', alt: 'Durres amphitheater', type: 'gallery', sortOrder: 2 },
-          { url: '/images/placeholder-3.jpg', alt: 'Traditional meal', type: 'gallery', sortOrder: 3 },
-          { url: '/images/placeholder-4.jpg', alt: 'Tirana cityscape', type: 'gallery', sortOrder: 4 },
+          { url: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=2000', alt: 'Kruja castle', type: 'gallery', sortOrder: 1, featured: true },
+          { url: 'https://images.unsplash.com/photo-1601815777271-51d0c52009d9?q=80&w=2000', alt: 'Durres amphitheater', type: 'gallery', sortOrder: 2 },
+          { url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000', alt: 'Traditional Albanian meal', type: 'gallery', sortOrder: 3 },
+          { url: 'https://images.unsplash.com/photo-1555881603-385e4bb2d0c7?q=80&w=2000', alt: 'Tirana cityscape', type: 'gallery', sortOrder: 4 },
         ],
       },
     },

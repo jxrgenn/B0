@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "tours": "Tours",
+    "whyUs": "Why Us",
+    "destinations": "Destinations",
+    "about": "About",
+    "bookTour": "Book Your Tour"
+  },
+  "hero": {
+    "tagline": "Authentic, immersive and unforgettable."
+  },
+  "whyUs": {
+    "title": "Why Choose BestBalkanTours?",
+    "localExpertise": "Local Expertise",
+    "premiumExperience": "Premium Experience",
+    "since": "Since 2010",
+    "description": "BestBalkanTours offers authentic, immersive experiences across Albania and the Balkans. As a local Albanian company, we provide insider knowledge, premium service, and unforgettable journeys that showcase the real heart of the region."
+  },
+  "tours": {
+    "title": "Discover Our Most Popular Tours",
+    "subtitle": "Hand-picked Experiences",
+    "days": "{{count}} Day",
+    "days_plural": "{{count}} Days",
+    "fromPrice": "From €{{price}} per person"
+  },
+  "inclusions": {
+    "description": "Every BestBalkanTours journey includes private transportation, expert English-speaking guides, carefully selected accommodations, museum entrance fees, and authentic culinary experiences. From UNESCO World Heritage sites to hidden gems, we ensure every detail exceeds your expectations."
+  },
+  "footer": {
+    "brand": "BEST BALKAN TOURS",
+    "description": "Authentic guided tours through Albania and the Balkans. Expert local guides, premium experiences, unforgettable memories.",
+    "explore": "Explore",
+    "about": "About",
+    "service": "Service",
+    "allTours": "All Tours",
+    "albaniaTours": "Albania Tours",
+    "multiCountry": "Multi-Country",
+    "unescoSites": "UNESCO Sites",
+    "aboutUs": "About Us",
+    "ourGuides": "Our Guides",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "howToBook": "How to Book",
+    "cancellationPolicy": "Cancellation Policy",
+    "travelInsurance": "Travel Insurance",
+    "terms": "Terms & Conditions",
+    "copyright": "© {{year}} Best Balkan Tours. All rights reserved."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "tours": "Turet",
+    "whyUs": "Pse Ne",
+    "destinations": "Destinacionet",
+    "about": "Rreth Nesh",
+    "bookTour": "Rezervo Turin"
+  },
+  "hero": {
+    "tagline": "Autentike, tërheqëse dhe të paharrueshme."
+  },
+  "whyUs": {
+    "title": "Pse të Zgjidhni BestBalkanTours?",
+    "localExpertise": "Ekspertizë Lokale",
+    "premiumExperience": "Përvojë Premium",
+    "since": "Që nga 2010",
+    "description": "BestBalkanTours ofron përvoja autentike dhe tërheqëse në të gjithë Shqipërinë dhe Ballkanin. Si kompani shqiptare lokale, ne ofrojmë njohuri nga brenda, shërbim premium dhe udhëtime të paharrueshme që tregojnë zemrën e vërtetë të rajonit."
+  },
+  "tours": {
+    "title": "Zbuloni Turet Tona Më Të Populluara",
+    "subtitle": "Përvoja të Përzgjedhura",
+    "days": "{{count}} Ditë",
+    "days_plural": "{{count}} Ditë",
+    "fromPrice": "Nga €{{price}} për person"
+  },
+  "inclusions": {
+    "description": "Çdo udhëtim i BestBalkanTours përfshin transport privat, guidë profesionistë që flasin anglisht, akomodime të përzgjedhura me kujdes, tarifat e hyrjes në muze dhe përvoja kulinare autentike. Nga vendet e Trashëgimisë Botërore të UNESCO-s deri te perla të fshehura, ne sigurojmë që çdo detaj të tejkalojë pritjet tuaja."
+  },
+  "footer": {
+    "brand": "BEST BALKAN TOURS",
+    "description": "Ture të udhëzuara autentike nëpër Shqipëri dhe Ballkan. Guidë lokalë ekspertë, përvoja premium, kujtime të paharrueshme.",
+    "explore": "Eksploro",
+    "about": "Rreth Nesh",
+    "service": "Shërbimi",
+    "allTours": "Të Gjitha Turet",
+    "albaniaTours": "Turet e Shqipërisë",
+    "multiCountry": "Shumë-Vende",
+    "unescoSites": "Vendet UNESCO",
+    "aboutUs": "Rreth Nesh",
+    "ourGuides": "Guidat Tanë",
+    "contact": "Kontakt",
+    "faq": "Pyetje të Shpeshta",
+    "howToBook": "Si të Rezervoni",
+    "cancellationPolicy": "Politika e Anulimit",
+    "travelInsurance": "Sigurimi i Udhëtimit",
+    "terms": "Termat & Kushtet",
+    "copyright": "© {{year}} Best Balkan Tours. Të gjitha të drejtat e rezervuara."
+  }
+}
