@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const word = "EVASION";
+const word = "THE BALKANS";
 
 const sideImages = [
   {
@@ -144,7 +144,7 @@ export function HeroSection() {
                       key={index}
                       className="inline-block animate-[slideUp_0.8s_ease-out_forwards] opacity-0"
                       style={{
-                        animationDelay: `${index * 0.08}s`,
+                        animationDelay: `${index * 0.06}s`,
                         transition: 'all 1.5s',
                         transitionTimingFunction: 'cubic-bezier(0.86, 0, 0.07, 1)',
                       }}
@@ -195,9 +195,9 @@ export function HeroSection() {
       {/* Tagline Section */}
       <div className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44">
         <p className="mx-auto max-w-2xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-          Lightweight, durable
+          Authentic, immersive
           <br />
-          and adventure-ready.
+          and unforgettable.
         </p>
       </div>
     </section>
