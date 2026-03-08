@@ -66,7 +66,7 @@ export function PhilosophySection() {
               style={{ opacity: titleOpacity }}
             >
               <h2 className="text-[12vw] font-medium leading-[0.95] tracking-tighter text-foreground md:text-[10vw] lg:text-[8vw] text-center px-6">
-                Meet Alpine & Forest.
+                Why Choose BestBalkanTours?
               </h2>
             </div>
 
@@ -90,13 +90,13 @@ export function PhilosophySection() {
                 />
                 <div className="absolute bottom-6 left-6">
                   <span className="backdrop-blur-md px-4 py-2 text-sm font-medium rounded-full bg-[rgba(255,255,255,0.2)] text-white">
-                    Alpine $299
+                    Local Expertise
                   </span>
                 </div>
               </div>
 
               {/* Forest Image - comes from right */}
-              <div 
+              <div
                 className="relative aspect-[4/3] overflow-hidden rounded-2xl"
                 style={{
                   transform: `translate3d(${forestTranslateX}%, 0, 0)`,
@@ -113,7 +113,7 @@ export function PhilosophySection() {
                 />
                 <div className="absolute bottom-6 left-6">
                   <span className="backdrop-blur-md px-4 py-2 text-sm font-medium rounded-full bg-[rgba(255,255,255,0.2)] text-white">
-                    Forest $199
+                    Premium Experience
                   </span>
                 </div>
               </div>
@@ -126,11 +126,12 @@ export function PhilosophySection() {
       <div className="px-6 py-20 md:px-12 md:py-28 lg:px-20 lg:py-36 lg:pb-14">
         <div className="text-center">
           <p className="text-xs uppercase tracking-widest text-muted-foreground">
-            First generation
+            Since 2010
           </p>
           <p className="mt-8 leading-relaxed text-muted-foreground text-3xl text-center">
-            Alpine & Forest are high-tech outdoor accessories designed for modern adventurers. 
-            Lightweight, durable, and engineered for extreme conditions.
+            BestBalkanTours offers authentic, immersive experiences across Albania and the Balkans.
+            As a local Albanian company, we provide insider knowledge, premium service, and
+            unforgettable journeys that showcase the real heart of the region.
           </p>
         </div>
       </div>
