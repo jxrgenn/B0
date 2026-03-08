@@ -7,9 +7,18 @@ import './globals.css'
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'VILDMARK | Go Further',
-  description: 'High-performance outdoor gear engineered for the modern explorer. Lightweight, durable, adventure-ready.',
-  generator: 'v0.app',
+  title: 'Best Balkan Tours | Discover Albania & the Balkans',
+  description: 'Authentic Balkan travel experiences. Explore Albania, Kosovo, North Macedonia & beyond with expert local guides. Custom tours, cultural immersion, unforgettable adventures.',
+  keywords: 'Balkan tours, Albania tours, Kosovo travel, North Macedonia, Balkans travel, cultural tours, adventure travel',
+  authors: [{ name: 'Best Balkan Tours' }],
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://bestbalkantours.com',
+    siteName: 'Best Balkan Tours',
+    title: 'Best Balkan Tours | Discover Albania & the Balkans',
+    description: 'Authentic Balkan travel experiences. Explore Albania, Kosovo, North Macedonia & beyond with expert local guides.',
+  },
   icons: {
     icon: [
       {
